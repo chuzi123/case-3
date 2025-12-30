@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Приветственное приложение</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+        .error { color: #dc3545; font-size: 14px; margin-bottom: 10px; }
+        .greeting { color: #28a745; font-size: 24px; font-weight: bold; }
+        a { display: block; margin-top: 15px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if user_name %}
+            <div class="greeting">Привет, {{ user_name }}! 👋</div>
+            <p>Ваше имя успешно сохранено в базе данных.</p>
+            <a href="{% url 'home' %}">← Назад</a>
+        {% else %}
+            <form method="POST">
+                {% csrf_token %} <!-- Безопасность: защита от CSRF атак -->
+                <h2>Добро пожаловать</h2>
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+                <input type="text" name="name" placeholder="Введите ваше имя" autocomplete="off">
+                <button type="submit">Отправить (Submit)</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>
